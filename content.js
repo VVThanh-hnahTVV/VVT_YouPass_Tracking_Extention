@@ -95,6 +95,8 @@
   const stage = ov.querySelector('.stage');
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Khi tiện ích được tải lại, content script cũ trên tab vẫn còn nhưng mất kết nối với extension
+  const alive = () => { try { return !!chrome.runtime.id; } catch (e) { return false; } };
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function banner(html, { cls = '', rays = false, ms = 2600 } = {}) {
@@ -170,7 +172,14 @@
     }
   }
 
-  async function refresh() { state = await YT.load(); render(); }
+  let tick;
+  function orphaned() {
+    if (alive()) return false;
+    clearInterval(tick);
+    say('Tiện ích vừa được cập nhật. Hãy tải lại trang (F5).');
+    return true;
+  }
+  async function refresh() { if (orphaned()) return; state = await YT.load(); render(); }
 
   function say(text) {
     toast.textContent = text; toast.classList.add('show');
@@ -220,12 +229,16 @@
   function kick(cls) { btn.classList.remove('bounce', 'glow'); void btn.offsetWidth; btn.classList.add(cls); }
 
   async function add() {
+    if (orphaned()) return;
     const r = await YT.change(+1);
     state = await YT.load(); render();
     const fx = REDUCE && state.fx === 'full' ? 'lite' : (state.fx || 'full');
     const snd = state.sound !== false;
     const g = r.goal, half = Math.ceil(g / 2), tk = YT.todayKey();
     const done = (state.celebrated && state.celebrated[tk]) || {};
+    // Dữ liệu cũ: nếu trước lần bấm này số bài đang dưới mốc thì mốc đó được chúc mừng lại
+    if (r.prev < g) { delete done.goal; for (const k of Object.keys(done)) if (k.startsWith('streak')) delete done[k]; }
+    if (r.prev < half) delete done.half;
     const mark = async k => { // mỗi mốc chỉ chúc mừng một lần trong ngày
       const all = { [tk]: { ...done, [k]: true } };
       done[k] = true; state.celebrated = all;
@@ -295,18 +308,26 @@
     if (d.moved) {
       const r = host.getBoundingClientRect();
       state.widget = { ...state.widget, x: r.left, y: r.top };
-      chrome.storage.local.set({ widget: state.widget });
+      if (!orphaned()) chrome.storage.local.set({ widget: state.widget });
     } else add();
   });
   btn.addEventListener('contextmenu', e => { e.preventDefault(); sub(); });
 
   async function sub() {
-    if (count() === 0) return;
-    await YT.change(-1); state = await YT.load(); render(); say('Đã trừ 1 bài');
+    if (orphaned() || count() === 0) return;
+    const r = await YT.change(-1);
+    // Rút lại các mốc đã chúc mừng nếu số bài tụt xuống dưới mốc, để lần đạt lại được chúc mừng lại
+    const tk = YT.todayKey(), g = r.goal, half = Math.ceil(g / 2);
+    const done = { ...((await YT.load()).celebrated || {})[tk] };
+    if (r.count < g) { delete done.goal; for (const k of Object.keys(done)) if (k.startsWith('streak')) delete done[k]; }
+    if (r.count < half) delete done.half;
+    await chrome.storage.local.set({ celebrated: { [tk]: done } });
+    state = await YT.load(); render(); say('Đã trừ 1 bài');
   }
   $('.minus').addEventListener('click', sub);
   $('.stats').addEventListener('click', () => chrome.runtime.sendMessage({ type: 'open-stats' }));
   badge.addEventListener('click', async () => {
+    if (orphaned()) return;
     const v = parseInt(prompt('Mục tiêu số bài mỗi ngày:', state.goal), 10);
     if (v >= 1 && v <= 999) { await chrome.storage.local.set({ goal: v }); }
   });
@@ -320,7 +341,7 @@
     }
   });
   chrome.storage.onChanged.addListener(refresh);
-  setInterval(render, 30000); // đổi ngày lúc nửa đêm
+  tick = setInterval(() => { if (!orphaned()) render(); }, 30000); // đổi ngày lúc nửa đêm
   addEventListener('resize', render);
   refresh();
 })();
