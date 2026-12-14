@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thống kê luyện tập</title>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="stats.css"></head>
+<body>
+<main>
+<section class="hero" aria-label="Hôm nay">
+  <div class="stage"><img id="hero-img" alt="" width="260" height="260"></div>
+  <div class="hero-info">
+    <p class="kicker" id="date"></p>
+    <div class="ring-row">
+      <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle id="arc" class="arc" cx="60" cy="60" r="52"/></svg>
+        <div class="ring-num"><b id="today">0</b><span id="of">/ 5</span></div></div>
+      <div>
+        <h1 id="headline">Bắt đầu thôi</h1>
+        <p id="sub" class="sub"></p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="week" id="week" aria-label="Tuần này"></section>
+
+<div class="grid">
+  <section class="panel">
+    <div class="ph"><h2>Số bài theo ngày</h2>
+      <div class="ctl"><div class="seg" id="range"><button data-n="7" class="on">7 ngày</button><button data-n="30">30 ngày</button></div>
+      <button id="tbl" class="ghost">Xem dạng bảng</button></div></div>
+    <div id="chart"></div>
+    <div class="legend"><span><i class="sw miss"></i>Chưa đạt mục tiêu</span><span><i class="sw hit"></i>Đạt mục tiêu</span><span><i class="sw goal"></i>Mức mục tiêu</span></div>
+  </section>
+  <section class="panel">
+    <div class="ph"><h2>Huy hiệu</h2><span class="muted" id="bcount"></span></div>
+    <ul class="badges" id="badges"></ul>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="ph"><h2>12 tháng gần nhất</h2>
+    <div class="legend inline">Ít <i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i> Nhiều</div></div>
+  <div class="heat-scroll"><div id="heat"></div></div>
+</section>
+
+<div class="grid two">
+  <section class="panel"><div class="ph"><h2>Theo tuần</h2><span class="muted">thứ Hai đến Chủ nhật</span></div><div id="weeks"></div></section>
+  <section class="panel settings"><div class="ph"><h2>Cài đặt</h2></div>
+    <label class="field"><span>Mục tiêu mỗi ngày</span>
+      <span class="stepper"><button id="gm" aria-label="Giảm">−</button><input id="goal" type="number" min="1" max="999"><button id="gp" aria-label="Tăng">+</button></span></label>
+    <label class="field"><span>Hiệu ứng khi bấm icon</span>
+      <select id="fx"><option value="full">Đầy đủ</option><option value="lite">Gọn</option><option value="off">Tắt</option></select></label>
+    <label class="field"><span>Âm thanh</span><input id="sound" type="checkbox"></label>
+    <div class="field"><span>Sao lưu dữ liệu</span><span><button id="export" class="ghost">Xuất JSON</button> <button id="import" class="ghost">Nhập JSON</button></span></div>
+    <input id="file" type="file" accept=".json" hidden>
+    <p id="msg" class="muted" role="status"></p>
+    <p class="muted small">Phím tắt hiện/ẩn icon: Alt+Shift+Y. Đổi tại chrome://extensions/shortcuts.</p>
+  </section>
+</div>
+</main>
+<div id="tip" class="tip" role="tooltip"></div>
+<script src="lib.js"></script><script src="stats.js"></script>
+</body></html>

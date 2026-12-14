@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "YouPass Practice Tracker",
+  "version": "1.0.0",
+  "description": "Theo dõi số bài luyện tập trên youpass.vn theo ngày và tuần, với mục tiêu hằng ngày, phản hồi trực quan khi hoàn thành bài và trang thống kê chi tiết.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://youpass.vn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Thống kê luyện tập",
+    "default_icon": {
+      "16": "assets/icons/logo-16.png",
+      "48": "assets/icons/logo-48.png",
+      "128": "assets/icons/logo-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://youpass.vn/*"
+      ],
+      "js": [
+        "lib.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-widget": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y"
+      },
+      "description": "Hiện/ẩn icon đếm bài"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*",
+        "fonts.css"
+      ],
+      "matches": [
+        "https://youpass.vn/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "assets/icons/logo-16.png",
+    "48": "assets/icons/logo-48.png",
+    "128": "assets/icons/logo-128.png"
+  }
+}
