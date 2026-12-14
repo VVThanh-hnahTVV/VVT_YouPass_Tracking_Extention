@@ -1,5 +1,7 @@
 # YouPass Practice Tracker
 
+Tiếng Việt | [English](README.en.md)
+
 Tiện ích mở rộng cho Google Chrome giúp theo dõi số bài luyện tập trên youpass.vn theo ngày và theo tuần. Người dùng tự ghi nhận mỗi bài đã hoàn thành bằng một lần bấm vào biểu tượng nổi trên trang, đặt mục tiêu hằng ngày và xem lại tiến độ qua trang thống kê.
 
 ## Mục đích
@@ -33,6 +35,20 @@ youpass.vn không cung cấp bộ đếm số bài theo ngày hay chuỗi ngày 
 - Tổng số bài theo tuần trong 8 tuần gần nhất.
 - Chín huy hiệu thành tích, tính từ dữ liệu đã có.
 - Cài đặt mục tiêu, hiệu ứng, âm thanh; xuất và nhập dữ liệu dạng JSON để sao lưu.
+
+## Hình ảnh minh họa
+
+Ảnh trang thống kê dùng dữ liệu mẫu do tạo ngẫu nhiên, không phải dữ liệu thật.
+
+![Trang thống kê](docs/screenshots/statistics.png)
+
+Năm mức hình nhân vật, đổi theo tiến độ trong ngày:
+
+![Năm mức hình nhân vật](docs/screenshots/character-levels.png)
+
+Biểu ngữ hiển thị khi đạt mục tiêu ngày (hiệu ứng pháo hoa toàn màn hình không có trong ảnh tĩnh):
+
+![Biểu ngữ đạt mục tiêu](docs/screenshots/goal-reached.png)
 
 ## Cài đặt
 
@@ -88,6 +104,8 @@ youpass-tracker/
     icons/           Hình nhân vật (lv0 đến lv4) và logo (16, 48, 128 px)
     fonts/           Baloo 2 và Be Vietnam Pro (định dạng woff2)
     originals/       Ảnh gốc độ phân giải cao
+  docs/
+    screenshots/     Ảnh minh họa dùng trong README
 ```
 
 ## Tùy chỉnh
