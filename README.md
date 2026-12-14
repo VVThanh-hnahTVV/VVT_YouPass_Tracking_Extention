@@ -1,6 +1,41 @@
-# YouPass Practice Tracker
+<p align="center">
+  <img src="docs/screenshots/logo.png" alt="YouPass Practice Tracker logo" width="150">
+</p>
 
-A Google Chrome extension that tracks how many practice exercises you complete on youpass.vn, per day and per week. You log each finished exercise with a single click on a floating icon, set a daily goal, and review your progress on a statistics page.
+<h1 align="center">YouPass Practice Tracker</h1>
+
+<p align="center">
+  <b>One click per exercise. Daily goals, streaks and a full statistics dashboard for youpass.vn.</b>
+</p>
+
+<p align="center">
+  <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-D7263D?style=flat-square">
+  <img alt="Chrome" src="https://img.shields.io/badge/Chrome-extension-F2B84B?style=flat-square">
+  <img alt="Local first" src="https://img.shields.io/badge/Data-100%25_local-8E1B2C?style=flat-square">
+  <img alt="No tracking" src="https://img.shields.io/badge/Analytics-none-201316?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> &nbsp;|&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;|&nbsp;
+  <a href="#installation">Installation</a> &nbsp;|&nbsp;
+  <a href="#usage">Usage</a> &nbsp;|&nbsp;
+  <a href="#data-and-privacy">Privacy</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/statistics.png" alt="Statistics dashboard" width="860">
+</p>
+
+<p align="center"><sub>Sample data shown. Your own numbers appear as you log exercises.</sub></p>
+
+---
+
+A Google Chrome extension that tracks how many practice exercises you complete on youpass.vn, per day and per week. Log each finished exercise with a single click on a floating icon, set a daily goal, and watch a character react to your progress, from half asleep at zero exercises to celebrating when you pass your target.
+
+<p align="center">
+  <img src="docs/screenshots/character-levels.png" alt="The five character levels" width="860">
+</p>
 
 ## Purpose
 
@@ -36,15 +71,7 @@ youpass.vn does not provide a per-day exercise counter or a streak of consecutiv
 
 ## Screenshots
 
-The statistics screenshot uses randomly generated sample data, not real data.
-
-![Statistics page](docs/screenshots/statistics.png)
-
-The five character levels, which change with your progress during the day:
-
-![Five character levels](docs/screenshots/character-levels.png)
-
-The banner shown when the daily goal is reached (the full-screen fireworks are not captured in this still image):
+The daily goal banner, shown with the floating icon in the corner. The full-screen fireworks are not captured in this still image.
 
 ![Goal reached banner](docs/screenshots/goal-reached.png)
 
