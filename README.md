@@ -1,144 +1,142 @@
 # YouPass Practice Tracker
 
-Tiếng Việt | [English](README.en.md)
+A Google Chrome extension that tracks how many practice exercises you complete on youpass.vn, per day and per week. You log each finished exercise with a single click on a floating icon, set a daily goal, and review your progress on a statistics page.
 
-Tiện ích mở rộng cho Google Chrome giúp theo dõi số bài luyện tập trên youpass.vn theo ngày và theo tuần. Người dùng tự ghi nhận mỗi bài đã hoàn thành bằng một lần bấm vào biểu tượng nổi trên trang, đặt mục tiêu hằng ngày và xem lại tiến độ qua trang thống kê.
+## Purpose
 
-## Mục đích
+youpass.vn does not provide a per-day exercise counter or a streak of consecutive practice days. This extension adds that in the lightest way possible: one small icon, one click per exercise, and a feedback loop designed to help you build a consistent study habit.
 
-youpass.vn không cung cấp bộ đếm số bài theo ngày hay chuỗi ngày luyện tập liên tiếp. Tiện ích này bổ sung phần đó theo cách nhẹ nhất có thể: một biểu tượng nhỏ, một lần bấm cho mỗi bài, cùng cơ chế ghi nhận nhằm duy trì thói quen học đều đặn.
+## Features
 
-## Tính năng
+**Floating icon on the page**
+- Show or hide it with a keyboard shortcut (default: Alt+Shift+Y).
+- Click once to add 1 exercise. Right-click, or use the minus button, to undo an accidental click.
+- Drag it to reposition. The position is remembered between visits.
+- The label below the icon shows today's count against the goal. Click the label to change the goal.
+- The minus and statistics buttons appear only when you hover over the icon.
+- The character image changes across five progress levels: nothing done, under 50% of the goal, 50% to under 100%, goal reached, goal exceeded.
 
-**Biểu tượng nổi trên trang**
-- Hiện hoặc ẩn bằng phím tắt, mặc định Alt+Shift+Y.
-- Bấm một lần để cộng 1 bài. Bấm chuột phải hoặc dùng nút trừ để hoàn tác khi bấm nhầm.
-- Kéo để đổi vị trí, vị trí được ghi nhớ giữa các lần mở.
-- Nhãn bên dưới hiển thị số bài hôm nay trên mục tiêu, bấm vào nhãn để đổi mục tiêu.
-- Nút trừ và nút mở thống kê chỉ xuất hiện khi rê chuột vào biểu tượng.
-- Hình nhân vật thay đổi theo năm mức tiến độ: chưa làm bài, dưới 50% mục tiêu, từ 50% đến dưới 100%, đạt mục tiêu, vượt mục tiêu.
+**Feedback when you finish an exercise**
+- Every exercise: a bounce animation, a floating "+1", a small confetti burst and an encouraging message.
+- 50% of the goal: a banner in the middle of the screen.
+- 100% of the goal: a large banner, full-screen fireworks and a sound effect.
+- Beyond the goal: a bonus banner.
+- Streaks of 3, 7, 14 and 30 consecutive days at goal: a dedicated banner.
+- Each milestone is celebrated only once per day, so it does not distract you while studying.
+- Three effect modes: full, lite and off. Full mode falls back to lite when the operating system has reduced motion enabled.
 
-**Phản hồi khi hoàn thành bài**
-- Mỗi bài: hiệu ứng nảy, chữ cộng điểm bay lên, confetti nhỏ và một câu động viên.
-- Đạt 50% mục tiêu: biểu ngữ giữa màn hình.
-- Đạt 100% mục tiêu: biểu ngữ lớn, pháo hoa toàn màn hình và âm thanh.
-- Vượt mục tiêu: biểu ngữ bonus.
-- Chuỗi 3, 7, 14 và 30 ngày liên tiếp đạt mục tiêu: biểu ngữ riêng.
-- Mỗi mốc chỉ chúc mừng một lần trong ngày để không gây xao nhãng khi đang làm bài.
-- Ba chế độ hiệu ứng: đầy đủ, gọn và tắt. Chế độ đầy đủ tự chuyển sang gọn khi hệ điều hành bật giảm chuyển động.
+**Statistics page**
+- Today at a glance: count, circular progress, current streak, exercises this week and the all-time total.
+- A seven-day strip for the current week, which starts on Monday.
+- A bar chart of the last 7 or 30 days with a goal line and a table view.
+- A heatmap covering the last 12 months.
+- Weekly totals for the last 8 weeks.
+- Nine achievement badges, derived from your existing data.
+- Settings for the goal, effects and sound, plus JSON export and import for backups.
 
-**Trang thống kê**
-- Tổng quan hôm nay: số bài, tiến độ theo vòng tròn, chuỗi ngày hiện tại, số bài trong tuần, tổng số bài.
-- Dải bảy ngày của tuần hiện tại, tuần bắt đầu từ thứ Hai.
-- Biểu đồ cột theo ngày trong 7 hoặc 30 ngày, có đường mục tiêu và chế độ xem dạng bảng.
-- Lịch nhiệt 12 tháng gần nhất.
-- Tổng số bài theo tuần trong 8 tuần gần nhất.
-- Chín huy hiệu thành tích, tính từ dữ liệu đã có.
-- Cài đặt mục tiêu, hiệu ứng, âm thanh; xuất và nhập dữ liệu dạng JSON để sao lưu.
+## Screenshots
 
-## Hình ảnh minh họa
+The statistics screenshot uses randomly generated sample data, not real data.
 
-Ảnh trang thống kê dùng dữ liệu mẫu do tạo ngẫu nhiên, không phải dữ liệu thật.
+![Statistics page](docs/screenshots/statistics.png)
 
-![Trang thống kê](docs/screenshots/statistics.png)
+The five character levels, which change with your progress during the day:
 
-Năm mức hình nhân vật, đổi theo tiến độ trong ngày:
+![Five character levels](docs/screenshots/character-levels.png)
 
-![Năm mức hình nhân vật](docs/screenshots/character-levels.png)
+The banner shown when the daily goal is reached (the full-screen fireworks are not captured in this still image):
 
-Biểu ngữ hiển thị khi đạt mục tiêu ngày (hiệu ứng pháo hoa toàn màn hình không có trong ảnh tĩnh):
+![Goal reached banner](docs/screenshots/goal-reached.png)
 
-![Biểu ngữ đạt mục tiêu](docs/screenshots/goal-reached.png)
+## Installation
 
-## Cài đặt
+The extension is not published on the Chrome Web Store. Install it in developer mode:
 
-Tiện ích chưa phát hành trên Chrome Web Store, cài đặt ở chế độ nhà phát triển:
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode** in the top-right corner.
+3. Click **Load unpacked** and select the `youpass-tracker` folder.
+4. Open or reload any youpass.vn tabs.
 
-1. Mở `chrome://extensions`.
-2. Bật **Developer mode** ở góc trên bên phải.
-3. Chọn **Load unpacked** và chọn thư mục `youpass-tracker`.
-4. Mở hoặc tải lại các tab youpass.vn đang mở.
+After editing the source code or images, click the reload button on the extension card in `chrome://extensions`, then reload the youpass.vn page.
 
-Sau khi chỉnh sửa mã nguồn hoặc hình ảnh, bấm nút tải lại của tiện ích trong `chrome://extensions`, sau đó tải lại trang youpass.vn.
+## Usage
 
-## Sử dụng
+1. Go to youpass.vn and press Alt+Shift+Y to show the icon.
+2. Finish an exercise, then click the icon to log it.
+3. Click the label under the icon to set your daily goal.
+4. Open the statistics page with the button that appears when you hover over the icon, or with the extension's button on the Chrome toolbar.
 
-1. Vào youpass.vn và nhấn Alt+Shift+Y để hiện biểu tượng.
-2. Hoàn thành một bài luyện tập, sau đó bấm vào biểu tượng để ghi nhận.
-3. Bấm vào nhãn dưới biểu tượng để đặt mục tiêu số bài mỗi ngày.
-4. Mở trang thống kê bằng nút trên biểu tượng khi rê chuột, hoặc bằng biểu tượng tiện ích trên thanh công cụ của Chrome.
+To change the shortcut, go to `chrome://extensions/shortcuts` and edit the command "Hiện/ẩn icon đếm bài" (show or hide the counter icon). If the default combination conflicts with another application on your system, assign a different one.
 
-Để đổi phím tắt, vào `chrome://extensions/shortcuts` và chọn lệnh "Hiện/ẩn icon đếm bài". Nếu tổ hợp mặc định trùng với phần mềm khác trên hệ điều hành, cần gán tổ hợp khác.
+## Data and privacy
 
-## Dữ liệu và quyền riêng tư
+- All data is stored locally with `chrome.storage.local` in your browser. The extension sends nothing anywhere, uses no server and has no analytics.
+- The extension does not read the content, account or results of your exercises on youpass.vn. The count is entirely what you log yourself.
+- Permissions: `storage`, and access to `https://youpass.vn/*` to display the icon.
+- Data schema:
 
-- Toàn bộ dữ liệu lưu cục bộ bằng `chrome.storage.local` trong trình duyệt. Tiện ích không gửi dữ liệu ra ngoài, không dùng máy chủ và không có phân tích sử dụng.
-- Tiện ích không đọc nội dung, tài khoản hay kết quả bài làm trên youpass.vn. Số bài hoàn toàn do người dùng tự ghi nhận.
-- Quyền sử dụng: `storage`, và quyền chạy trên `https://youpass.vn/*` để hiển thị biểu tượng.
-- Cấu trúc dữ liệu:
-
-| Khóa | Ý nghĩa |
+| Key | Meaning |
 |---|---|
-| `goal` | Mục tiêu số bài mỗi ngày |
-| `days` | Đối tượng ánh xạ ngày (`YYYY-MM-DD`, giờ địa phương) sang số bài |
-| `widget` | Trạng thái hiện/ẩn và vị trí biểu tượng |
-| `sound` | Bật hoặc tắt âm thanh |
-| `fx` | Chế độ hiệu ứng: `full`, `lite`, `off` |
-| `celebrated` | Các mốc đã chúc mừng trong ngày hiện tại |
+| `goal` | Daily exercise goal |
+| `days` | Object mapping a date (`YYYY-MM-DD`, local time) to a count |
+| `widget` | Icon visibility and position |
+| `sound` | Sound on or off |
+| `fx` | Effects mode: `full`, `lite` or `off` |
+| `celebrated` | Milestones already celebrated today |
 
-Dữ liệu chỉ nằm trong hồ sơ Chrome hiện tại. Nên xuất JSON từ trang thống kê định kỳ, đặc biệt trước khi gỡ tiện ích hoặc đổi máy, vì gỡ tiện ích sẽ xóa dữ liệu.
+Data lives only in the current Chrome profile. Export JSON from the statistics page regularly, especially before uninstalling the extension or switching computers, because uninstalling deletes the data.
 
-## Cấu trúc thư mục
+## Project structure
 
 ```
 youpass-tracker/
-  manifest.json      Khai báo tiện ích (Manifest V3)
-  background.js      Service worker: phím tắt, mở trang thống kê
-  lib.js             Logic dùng chung: ngày, tuần, mức tiến độ, streak, huy hiệu
-  content.js         Biểu tượng nổi và hiệu ứng chúc mừng trên youpass.vn
-  stats.html         Trang thống kê
+  manifest.json      Extension manifest (Manifest V3)
+  background.js      Service worker: keyboard shortcut, opens the statistics page
+  lib.js             Shared logic: dates, weeks, progress levels, streaks, badges
+  content.js         Floating icon and celebration effects on youpass.vn
+  stats.html         Statistics page
   stats.css
   stats.js
-  fonts.css          Khai báo font đóng gói sẵn
+  fonts.css          Bundled font declarations
   assets/
-    icons/           Hình nhân vật (lv0 đến lv4) và logo (16, 48, 128 px)
-    fonts/           Baloo 2 và Be Vietnam Pro (định dạng woff2)
-    originals/       Ảnh gốc độ phân giải cao
+    icons/           Character images (lv0 to lv4) and logo (16, 48, 128 px)
+    fonts/           Baloo 2 and Be Vietnam Pro (woff2)
+    originals/       High-resolution source images
   docs/
-    screenshots/     Ảnh minh họa dùng trong README
+    screenshots/     Images used in this README
 ```
 
-## Tùy chỉnh
+## Customization
 
-- **Hình nhân vật:** thay các tệp `lv0.png` đến `lv4.png` trong `assets/icons/`. Ảnh PNG vuông, nền trong suốt, kích thước khuyến nghị 256x256. Thứ tự mức: chưa làm bài, dưới 50%, từ 50%, đạt mục tiêu, vượt mục tiêu.
-- **Logo tiện ích:** thay `logo-16.png`, `logo-48.png`, `logo-128.png`.
-- **Câu động viên và nội dung biểu ngữ:** chỉnh các mảng `QUOTES`, `GOAL_QUOTES`, `OVER_QUOTES` ở đầu `content.js`.
-- **Mốc chuỗi ngày được chúc mừng:** chỉnh `STREAK_MARKS` trong `content.js`.
-- **Màu sắc trang thống kê:** các biến CSS ở đầu `stats.css`.
+- **Character images:** replace `lv0.png` to `lv4.png` in `assets/icons/`. Use square PNGs with a transparent background, ideally 256x256. Level order: nothing done, under 50%, 50% or more, goal reached, goal exceeded.
+- **Extension logo:** replace `logo-16.png`, `logo-48.png` and `logo-128.png`.
+- **Encouragement messages and banner text:** edit the `QUOTES`, `GOAL_QUOTES` and `OVER_QUOTES` arrays at the top of `content.js`.
+- **Streak milestones that trigger a banner:** edit `STREAK_MARKS` in `content.js`.
+- **Statistics page colors:** edit the CSS variables at the top of `stats.css`.
 
-## Quy ước tính toán
+## Calculation rules
 
-- Ngày tính theo múi giờ của máy; ngày mới bắt đầu lúc nửa đêm theo giờ địa phương.
-- Tuần bắt đầu từ thứ Hai và kết thúc vào Chủ nhật.
-- Một ngày được tính là đạt mục tiêu khi số bài lớn hơn hoặc bằng mục tiêu hiện tại. Khi đổi mục tiêu, các thống kê chuỗi ngày và huy hiệu được tính lại theo mục tiêu mới cho toàn bộ lịch sử.
-- Chuỗi ngày hiện tại vẫn được giữ nếu hôm nay chưa đạt mục tiêu nhưng hôm qua đã đạt.
+- Dates follow your computer's time zone. A new day starts at local midnight.
+- Weeks run from Monday to Sunday.
+- A day counts as meeting the goal when its count is greater than or equal to the current goal. When you change the goal, streaks and badges are recomputed for your entire history using the new goal.
+- The current streak is preserved if you have not yet reached the goal today but did yesterday.
 
-## Xử lý sự cố
+## Troubleshooting
 
-| Hiện tượng | Cách xử lý |
+| Symptom | Fix |
 |---|---|
-| Nhấn phím tắt không có phản hồi | Tải lại tab youpass.vn. Kiểm tra tại `chrome://extensions/shortcuts` xem lệnh đã có phím gán chưa. |
-| Biểu tượng hiện hình thay thế thay vì ảnh nhân vật | Kiểm tra các tệp `lv0.png` đến `lv4.png` có trong `assets/icons/` hay không. |
-| Chữ biểu ngữ không đúng font | Tải lại tiện ích và tab youpass.vn; đảm bảo `fonts.css` và `assets/fonts/` còn nguyên. |
-| Số liệu mất sau khi gỡ tiện ích | Dữ liệu nằm trong tiện ích và bị xóa khi gỡ. Khôi phục từ tệp JSON đã xuất bằng chức năng Nhập JSON. |
-| Lỗi khi nạp tiện ích | Mở `chrome://extensions`, chọn Errors trên thẻ tiện ích và kiểm tra thông báo. |
+| The shortcut does nothing | Reload the youpass.vn tab. Check `chrome://extensions/shortcuts` to confirm the command has a key assigned. |
+| The icon shows a placeholder instead of the character image | Check that `lv0.png` to `lv4.png` exist in `assets/icons/`. |
+| Banner text uses the wrong font | Reload the extension and the youpass.vn tab, and make sure `fonts.css` and `assets/fonts/` are intact. |
+| Data disappeared after uninstalling | The data is stored inside the extension and is deleted on uninstall. Restore it from an exported JSON file with Import JSON. |
+| An error when loading the extension | Open `chrome://extensions`, choose Errors on the extension card and read the message. |
 
-## Giới hạn hiện tại
+## Current limitations
 
-- Chỉ hoạt động trên Google Chrome và các trình duyệt nền Chromium hỗ trợ Manifest V3, chỉ trên miền youpass.vn.
-- Số bài do người dùng tự ghi nhận, không đồng bộ với tài khoản trên youpass.vn.
-- Dữ liệu không tự đồng bộ giữa các thiết bị; dùng xuất và nhập JSON để chuyển dữ liệu.
+- Works only in Google Chrome and Chromium-based browsers that support Manifest V3, and only on youpass.vn.
+- The count is self-reported and is not synchronized with your youpass.vn account.
+- Data does not sync automatically between devices. Use JSON export and import to move it.
 
-## Giấy phép phông chữ
+## Font licenses
 
-Baloo 2 và Be Vietnam Pro được phân phối theo SIL Open Font License 1.1. Hình nhân vật thuộc quyền sở hữu của tác giả dự án.
+Baloo 2 and Be Vietnam Pro are distributed under the SIL Open Font License 1.1. The character artwork is owned by the project author.
