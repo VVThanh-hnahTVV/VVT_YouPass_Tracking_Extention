@@ -2,7 +2,7 @@
   if (window.__ytTrackerLoaded) return;
   window.__ytTrackerLoaded = true;
 
-  const EMOJI = ['😴', '🙂', '😃', '🤩', '🔥'];
+  const EMOJI = ['😴', '🙂', '😎', '😃', '🤩', '🔥'];
   const QUOTES = [
     'Tuyệt vời, thêm một bài nữa!', 'Từng bước nhỏ, tiến xa lắm!', 'Giữ nhịp này nhé!',
     'Bạn đang làm rất tốt!', 'Kiên trì là chìa khóa!', 'Một bài xong, một bước gần mục tiêu!',
@@ -221,6 +221,33 @@
 
   const STREAK_MARKS = [3, 7, 14, 30];
 
+  // Các mốc 25%, 50%, 75% (trừ mốc trùng nhau hoặc trùng mục tiêu khi mục tiêu nhỏ) và 100%
+  const STEPS = [
+    { id: 'q25', pct: 0.25, title: 'Khởi động tốt!', sub: 'Đã xong một phần tư', cls: 'mid red', conf: 16, snd: [660] },
+    { id: 'q50', pct: 0.5, title: 'Nửa chặng đường!', sub: 'Đã đi được một nửa', cls: 'mid red', conf: 24, snd: [660, 880] },
+    { id: 'q75', pct: 0.75, title: 'Sắp tới đích rồi!', sub: 'Chỉ còn một phần tư nữa', cls: 'mid', conf: 32, snd: [660, 880, 1100] }
+  ];
+  function milestones(g) {
+    const out = [];
+    for (const s of STEPS) {
+      const t = Math.ceil(g * s.pct);
+      if (t >= g) continue;                       // trùng mốc 100%
+      const i = out.findIndex(o => o.t === t);   // trùng mốc thấp hơn: giữ mốc cao hơn
+      if (i >= 0) out.splice(i, 1);
+      out.push({ ...s, t });
+    }
+    return out;
+  }
+  // Mốc nào số bài hiện tại chưa chạm tới thì coi là chưa chúc mừng
+  function prune(done, count, g) {
+    for (const k of Object.keys(done)) {
+      if (k === 'half') delete done[k];            // khóa cũ của phiên bản trước
+      if (k.startsWith('streak') && count < g) delete done[k];
+    }
+    if (count < g) delete done.goal;
+    for (const s of STEPS) if (count < Math.ceil(g * s.pct)) delete done[s.id];
+  }
+
   function floatPlus(text) {
     const p = document.createElement('div');
     p.className = 'plus'; p.textContent = text; wrap.appendChild(p);
@@ -234,39 +261,38 @@
     state = await YT.load(); render();
     const fx = REDUCE && state.fx === 'full' ? 'lite' : (state.fx || 'full');
     const snd = state.sound !== false;
-    const g = r.goal, half = Math.ceil(g / 2), tk = YT.todayKey();
-    const done = (state.celebrated && state.celebrated[tk]) || {};
-    // Dữ liệu cũ: nếu trước lần bấm này số bài đang dưới mốc thì mốc đó được chúc mừng lại
-    if (r.prev < g) { delete done.goal; for (const k of Object.keys(done)) if (k.startsWith('streak')) delete done[k]; }
-    if (r.prev < half) delete done.half;
+    const g = r.goal, tk = YT.todayKey();
+    const done = { ...((state.celebrated && state.celebrated[tk]) || {}) };
+    prune(done, r.prev, g); // nếu trước lần bấm này số bài đang dưới mốc thì mốc đó được chúc mừng lại
     const mark = async k => { // mỗi mốc chỉ chúc mừng một lần trong ngày
-      const all = { [tk]: { ...done, [k]: true } };
-      done[k] = true; state.celebrated = all;
-      await chrome.storage.local.set({ celebrated: all });
+      done[k] = true;
+      state.celebrated = { [tk]: { ...done } };
+      await chrome.storage.local.set({ celebrated: state.celebrated });
     };
 
     const reachedGoal = r.prev < g && r.count >= g && !done.goal;
-    const reachedHalf = g >= 2 && r.prev < half && r.count >= half && r.count < g && !done.half;
+    const step = reachedGoal ? null : milestones(g).find(m => r.prev < m.t && r.count >= m.t && !done[m.id]);
     const over = r.count > g;
 
     if (fx === 'off') { if (snd) play(SND.one); return; }
 
     if (!REDUCE) { kick('bounce'); floatPlus(over ? '+' + (r.count - g) + ' bonus' : '+1'); }
-    if (!(reachedGoal || reachedHalf)) {
+    if (!(reachedGoal || step)) {
       if (!REDUCE) confetti(over ? 22 : 12);
       if (snd) play(over ? SND.bonus : SND.one);
       say(over ? pick(OVER_QUOTES) : pick(QUOTES));
     }
     if (fx === 'lite') {
       if (reachedGoal) { await mark('goal'); say(pick(GOAL_QUOTES)); if (snd) play(SND.goal); }
+      else if (step) { await mark(step.id); say(step.title); if (snd) play(step.snd); }
       return;
     }
 
-    if (reachedHalf) {
-      await mark('half');
-      if (snd) play(SND.half);
-      kick('glow'); if (!REDUCE) confetti(24);
-      banner('Nửa chặng đường!<small>' + r.count + '/' + g + ' bài rồi</small>', { cls: 'mid red', ms: 2200 });
+    if (step) {
+      await mark(step.id);
+      if (snd) play(step.snd);
+      kick('glow'); if (!REDUCE) confetti(step.conf);
+      banner(step.title + '<small>' + r.count + '/' + g + ' bài (' + Math.round(step.pct * 100) + '%)</small>', { cls: step.cls, ms: 2300 });
     }
     if (reachedGoal) {
       await mark('goal');
@@ -317,10 +343,9 @@
     if (orphaned() || count() === 0) return;
     const r = await YT.change(-1);
     // Rút lại các mốc đã chúc mừng nếu số bài tụt xuống dưới mốc, để lần đạt lại được chúc mừng lại
-    const tk = YT.todayKey(), g = r.goal, half = Math.ceil(g / 2);
+    const tk = YT.todayKey();
     const done = { ...((await YT.load()).celebrated || {})[tk] };
-    if (r.count < g) { delete done.goal; for (const k of Object.keys(done)) if (k.startsWith('streak')) delete done[k]; }
-    if (r.count < half) delete done.half;
+    prune(done, r.count, r.goal);
     await chrome.storage.local.set({ celebrated: { [tk]: done } });
     state = await YT.load(); render(); say('Đã trừ 1 bài');
   }

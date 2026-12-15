@@ -34,7 +34,7 @@
 A Google Chrome extension that tracks how many practice exercises you complete on youpass.vn, per day and per week. Log each finished exercise with a single click on a floating icon, set a daily goal, and watch a character react to your progress, from half asleep at zero exercises to celebrating when you pass your target.
 
 <p align="center">
-  <img src="docs/screenshots/character-levels.png" alt="The five character levels" width="860">
+  <img src="docs/screenshots/character-levels.png" alt="The six character levels" width="860">
 </p>
 
 ## Purpose
@@ -49,11 +49,11 @@ youpass.vn does not provide a per-day exercise counter or a streak of consecutiv
 - Drag it to reposition. The position is remembered between visits.
 - The label below the icon shows today's count against the goal. Click the label to change the goal.
 - The minus and statistics buttons appear only when you hover over the icon.
-- The character image changes across five progress levels: nothing done, under 50% of the goal, 50% to under 100%, goal reached, goal exceeded.
+- The character image changes across six progress levels: nothing done, under 25% of the goal, 25% to under 50%, 50% to under 100%, goal reached, goal exceeded.
 
 **Feedback when you finish an exercise**
 - Every exercise: a bounce animation, a floating "+1", a small confetti burst and an encouraging message.
-- 50% of the goal: a banner in the middle of the screen.
+- 25%, 50% and 75% of the goal: a banner in the middle of the screen for each milestone.
 - 100% of the goal: a large banner, full-screen fireworks and a sound effect.
 - Beyond the goal: a bonus banner.
 - Streaks of 3, 7, 14 and 30 consecutive days at goal: a dedicated banner.
@@ -126,7 +126,7 @@ youpass-tracker/
   stats.js
   fonts.css          Bundled font declarations
   assets/
-    icons/           Character images (lv0 to lv4) and logo (16, 48, 128 px)
+    icons/           Character images (lv0 to lv5) and logo (16, 48, 128 px)
     fonts/           Baloo 2 and Be Vietnam Pro (woff2)
     originals/       High-resolution source images
   docs/
@@ -135,7 +135,7 @@ youpass-tracker/
 
 ## Customization
 
-- **Character images:** replace `lv0.png` to `lv4.png` in `assets/icons/`. Use square PNGs with a transparent background, ideally 256x256. Level order: nothing done, under 50%, 50% or more, goal reached, goal exceeded.
+- **Character images:** replace `lv0.png` to `lv5.png` in `assets/icons/`. Use square PNGs with a transparent background, ideally 256x256. Level order: nothing done, under 25%, 25% or more, 50% or more, goal reached, goal exceeded.
 - **Extension logo:** replace `logo-16.png`, `logo-48.png` and `logo-128.png`.
 - **Encouragement messages and banner text:** edit the `QUOTES`, `GOAL_QUOTES` and `OVER_QUOTES` arrays at the top of `content.js`.
 - **Streak milestones that trigger a banner:** edit `STREAK_MARKS` in `content.js`.
@@ -153,7 +153,7 @@ youpass-tracker/
 | Symptom | Fix |
 |---|---|
 | The shortcut does nothing | Reload the youpass.vn tab. Check `chrome://extensions/shortcuts` to confirm the command has a key assigned. |
-| The icon shows a placeholder instead of the character image | Check that `lv0.png` to `lv4.png` exist in `assets/icons/`. |
+| The icon shows a placeholder instead of the character image | Check that `lv0.png` to `lv5.png` exist in `assets/icons/`. |
 | Banner text uses the wrong font | Reload the extension and the youpass.vn tab, and make sure `fonts.css` and `assets/fonts/` are intact. |
 | Data disappeared after uninstalling | The data is stored inside the extension and is deleted on uninstall. Restore it from an exported JSON file with Import JSON. |
 | An error when loading the extension | Open `chrome://extensions`, choose Errors on the extension card and read the message. |

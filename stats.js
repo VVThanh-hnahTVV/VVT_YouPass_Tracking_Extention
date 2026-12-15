@@ -15,7 +15,8 @@
 
   const MSG = [
     ['Bắt đầu thôi', () => 'Hôm nay chưa có bài nào. Làm bài đầu tiên nhé!'],
-    ['Khởi động tốt', (c, g) => 'Còn ' + (g - c) + ' bài nữa là đạt mục tiêu.'],
+    ['Khởi động nhẹ', (c, g) => 'Còn ' + (g - c) + ' bài nữa là đạt mục tiêu.'],
+    ['Vào guồng rồi', (c, g) => 'Đã xong một phần tư, còn ' + (g - c) + ' bài nữa.'],
     ['Qua nửa chặng rồi', (c, g) => 'Chỉ còn ' + (g - c) + ' bài nữa thôi.'],
     ['Đạt mục tiêu hôm nay!', () => 'Bài làm thêm nào cũng là bonus.'],
     ['Vượt mục tiêu!', (c, g) => 'Bạn đã làm nhiều hơn mục tiêu ' + (c - g) + ' bài.']

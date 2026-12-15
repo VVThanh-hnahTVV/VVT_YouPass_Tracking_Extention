@@ -23,13 +23,14 @@ const YT = (() => {
     return { prev, count: next, goal: s.goal, sound: s.sound };
   }
 
-  // 0: chưa làm, 1: <50%, 2: 50-99%, 3: đạt 100%, 4: vượt mục tiêu
+  // 0: chưa làm, 1: dưới 25%, 2: 25-49%, 3: 50% đến dưới mục tiêu, 4: đạt mục tiêu, 5: vượt mục tiêu
   function level(count, goal) {
     if (count <= 0) return 0;
     const g = Math.max(1, goal);
-    if (count > g) return 4;
-    if (count === g) return 3;
-    return count / g >= 0.5 ? 2 : 1;
+    if (count > g) return 5;
+    if (count === g) return 4;
+    const p = count / g;
+    return p >= 0.5 ? 3 : p >= 0.25 ? 2 : 1;
   }
 
   function streaks(days, goal) {
